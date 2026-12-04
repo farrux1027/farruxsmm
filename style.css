@@ -175,7 +175,7 @@ main > section,
 .hero {
   position: relative;
   display: grid;
-  grid-template-columns: 1.05fr 1fr;
+  grid-template-columns: 1fr;
   gap: 0;
   height: clamp(560px, calc(100svh - 78px), 860px);
   padding-top: 36px;
@@ -236,22 +236,6 @@ main > section,
 }
 .stats dd { font-size: 13px; color: var(--ink-soft); margin-top: 4px; }
 
-/* Rasm: referensdagidek chap tomoni burchakli kesilgan */
-.hero-photo {
-  position: relative;
-  height: calc(100% + 72px);
-  align-self: stretch;
-  margin-top: -36px;
-  margin-bottom: -36px;
-  clip-path: polygon(18% 0, 100% 0, 100% 100%, 22% 100%, 0 38%);
-  background: var(--oat-deep);
-}
-.hero-photo img {
-  width: 100%; height: 100%;
-  object-fit: cover;
-  object-position: 50% 20%;
-}
-
 .side-note {
   position: absolute;
   right: calc(var(--gutter) * .35);
@@ -259,9 +243,7 @@ main > section,
   transform: translateY(-50%) rotate(180deg);
   writing-mode: vertical-rl;
   font-size: 13px; font-weight: 500; letter-spacing: .04em;
-  color: #EDE5D8;
-  mix-blend-mode: normal;
-  text-shadow: 0 1px 8px rgba(43,30,36,.35);
+  color: var(--ink-soft);
 }
 
 /* ===== Xizmatlar ===== */
@@ -588,9 +570,7 @@ main > section,
 }
 .hero-title span:nth-child(2) { animation-delay: .12s; }
 .hero-title span:nth-child(3) { animation-delay: .24s; }
-.hero-photo { animation: reveal 1.2s cubic-bezier(.2,.7,.2,1) .1s both; }
 @keyframes rise { to { opacity: 1; transform: none; } }
-@keyframes reveal { from { opacity: 0; transform: translateX(30px); } to { opacity: 1; transform: none; } }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
@@ -600,12 +580,6 @@ main > section,
 /* ===== Planshet ===== */
 @media (max-width: 960px) {
   .hero { grid-template-columns: 1fr; padding-top: 0; padding-bottom: 8px; height: auto; }
-  .hero-photo {
-    order: -1;
-    margin: 0 calc(-1 * var(--gutter)) 24px;
-    height: 52svh; max-height: 480px;
-    clip-path: polygon(0 0, 100% 0, 100% 88%, 0 100%);
-  }
   .side-note { display: none; }
   .services { grid-template-columns: 1fr; gap: 20px; padding-top: 48px; padding-bottom: 32px; }
   .services-head { border-right: 0; padding-right: 0; flex-direction: row; align-items: flex-end; justify-content: space-between; text-align: left; }
@@ -688,7 +662,6 @@ main > section,
 
 /* Telefon: ixchamroq, sahifa ~3 ekranga sig'sin */
 @media (max-width: 680px) {
-  .hero-photo { height: 46svh; max-height: 400px; }
   .services { padding-block: 36px 24px; }
   .services .vertical { font-size: 44px; }
   .services-intro { max-width: none; }
@@ -701,41 +674,14 @@ main > section,
   .contact-actions { gap: 10px; }
 }
 
-/* Hero planshet va telefonda ham kompyuterdagidek yonma-yon: matn chapda, rasm o'ngda */
+/* Hero planshet va telefonda: bitta ustun, matn */
 @media (max-width: 960px) {
-  .hero {
-    grid-template-columns: 1.1fr 1fr;
-    height: auto;
-    padding-top: 28px; padding-bottom: 28px;
-    align-items: center;
-  }
-  .hero-photo {
-    order: 0;
-    align-self: stretch;
-    height: auto; min-height: 460px; max-height: none;
-    margin: -28px calc(-1 * var(--gutter)) -28px 0;
-    clip-path: polygon(18% 0, 100% 0, 100% 100%, 22% 100%, 0 38%);
-  }
+  .hero { height: auto; padding-top: 40px; padding-bottom: 32px; }
 }
 @media (max-width: 680px) {
-  .hero {
-    grid-template-columns: 1fr 52%;
-    padding-top: 0; padding-bottom: 8px;
-    align-items: stretch;
-  }
-  .hero-text { display: contents; }
-  .kicker { grid-column: 1; grid-row: 1; align-self: end; font-size: 12px; margin: 0 0 8px; }
-  .hero-title { grid-column: 1; grid-row: 2; align-self: center; font-size: clamp(36px, 11.2vw, 56px); }
-  .hero .rule { grid-column: 1; grid-row: 3; align-self: start; margin: 16px 0 0; width: 48px; }
-  .hero-photo {
-    grid-column: 2; grid-row: 1 / 4;
-    min-height: 0; height: auto;
-    aspect-ratio: 3 / 4;
-    margin: 0 calc(-1 * var(--gutter)) 0 0;
-    clip-path: polygon(14% 0, 100% 0, 100% 100%, 0 100%, 0 30%);
-  }
-  .hero-photo img { object-position: 50% 30%; }
-  .lead, .hero-cta, .stats { grid-column: 1 / -1; }
+  .hero { padding-top: 28px; padding-bottom: 8px; }
+  .kicker { font-size: 12px; margin: 0 0 8px; }
+  .hero .rule { margin: 16px 0 0; width: 48px; }
   .lead { margin-top: 18px; }
 }
 
