@@ -46,7 +46,7 @@
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
 
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; scroll-padding-top: 88px; }
 
 body {
   background: var(--oat);
@@ -85,6 +85,14 @@ main > section,
   max-width: calc(var(--max) - 2 * var(--gutter));
   padding-inline: 0;
   margin-inline: var(--gutter);
+  /* Yopishqoq menyu: scroll qilganda yuqorida turadi, fon butun kenglikka */
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: var(--oat);
+  box-shadow: 0 0 0 100vmax var(--oat);
+  clip-path: inset(0 -100vmax);
+  transition: background-color .3s ease, box-shadow .3s ease;
 }
 @media (min-width: 1240px) {
   .top { margin-inline: auto; }
@@ -495,6 +503,48 @@ main > section,
 .project-list a:hover { padding-left: 18px; }
 .project-list a:hover .p-go { background: var(--saffron); border-color: var(--saffron); }
 
+/* ===== Savol-javob ===== */
+.faq { padding-top: 72px; padding-bottom: 8px; }
+.faq-list { border-top: 1px solid var(--ink); }
+/* Akkordeon: savolga bosilsa javob ochiladi, qayta bosilsa yopiladi (<details>, JS kerak emas) */
+.faq-list details { border-bottom: 1px solid var(--line); }
+.faq-list summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 16px 4px;
+  cursor: pointer;
+  list-style: none;
+  font-family: var(--serif);
+  font-size: clamp(22px, 2.2vw, 28px);
+  font-weight: 500;
+  letter-spacing: -.015em;
+  line-height: 1.15;
+}
+.faq-list summary::-webkit-details-marker { display: none; }
+/* "+" belgisi, ochilganda "×" ga aylanadi */
+.faq-list summary::after {
+  content: "";
+  flex: none;
+  width: 32px; height: 32px;
+  border: 1px solid var(--ink);
+  border-radius: 50%;
+  background:
+    linear-gradient(var(--ink), var(--ink)) center / 12px 1.5px no-repeat,
+    linear-gradient(var(--ink), var(--ink)) center / 1.5px 12px no-repeat;
+  transition: transform .2s ease, background-color .2s ease;
+}
+.faq-list details[open] summary::after { transform: rotate(45deg); }
+.faq-list summary:hover::after { background-color: var(--saffron); border-color: var(--saffron); }
+.faq-list details p {
+  padding: 0 4px 18px;
+  max-width: 60ch;
+  color: var(--ink-soft);
+  font-size: 16px;
+  font-variant-numeric: lining-nums;
+}
+
 /* ===== Aloqa ===== */
 .contact { padding-top: 56px; padding-bottom: 52px; }
 .contact h2 {
@@ -601,7 +651,7 @@ main > section,
   .menu-btn span { display: block; height: 2px; width: 26px; background: var(--ink); margin-left: auto; transition: transform .2s ease; }
   .menu-btn[aria-expanded="true"] span:first-child { transform: translateY(4.5px) rotate(45deg); }
   .menu-btn[aria-expanded="true"] span:last-child { transform: translateY(-4.5px) rotate(-45deg); }
-  .top { position: relative; flex-wrap: wrap; }
+  .top { position: sticky; flex-wrap: wrap; }
   .brand { margin-right: auto; }
   .theme-switch { order: 1; margin-left: 0; margin-right: 6px; font-size: 12px; }
   .ts-opt { padding: 8px 11px; }
@@ -745,6 +795,11 @@ main > section,
   .motion h2 { font-size: 22px; }
   .motion p { font-size: 13px; }
   .projects { padding-top: 28px; }
+  .faq { padding-top: 28px; }
+  .faq-list summary { font-size: 21px; padding: 12px 0; gap: 16px; }
+  .faq-list summary::after { width: 28px; height: 28px; }
+  .faq-list details p { font-size: 14px; padding: 0 0 12px; }
+  html { scroll-padding-top: 72px; }
   .section-title { font-size: 34px; margin-bottom: 10px; }
   .project-list a { padding: 9px 0; }
   .p-name { font-size: 23px; }
@@ -759,3 +814,33 @@ main > section,
   .c-label { font-size: 11px; }
   .foot { flex-direction: row; justify-content: space-between; padding-block: 14px 18px; font-size: 13px; }
 }
+
+/* ===== Telefon sayqali: o'qish va bosish qulayligi ===== */
+@media (max-width: 680px) {
+  /* Mayda yozuvlar o'qiladigan bo'lsin (kamida 13px) */
+  .kicker { font-size: 13px; }
+  .c-label { font-size: 13px; }
+  /* Kichik havolalarning bosiladigan maydoni ~44px (ko'rinishi o'zgarmaydi) */
+  .link-line, .foot a { position: relative; display: inline-block; }
+  .link-line::before { content: ""; position: absolute; inset: -10px 0; }
+  .foot a::before { content: ""; position: absolute; inset: -12px 0 -12px -12px; }
+  /* Kun/Tun tugmasi balandroq: barmoq bilan bosish oson */
+  .theme-switch { font-size: 13px; }
+  .ts-opt { padding: 13px 11px; }
+  /* Ochiq menyudagi havolalar barmoqqa qulay balandlikda */
+  .nav { gap: 4px; }
+  .nav a:not(.btn) { padding-block: 9px; }
+  .nav .btn { margin-top: 10px; }
+}
+
+/* Juda tor telefonlar (320–370px): menyu bir qatorga sig'sin */
+@media (max-width: 370px) {
+  .brand-name { font-size: 18px; }
+  .brand-role { font-size: 12px; margin-top: 2px; }
+  .theme-switch { margin-right: 2px; }
+  .ts-opt { padding: 13px 8px; }
+  .menu-btn { width: 38px; }
+}
+
+/* Rasm o'ngdan suzib kirayotganda sahifa yon tomonga siljimasin */
+.hero { overflow-x: clip; }
