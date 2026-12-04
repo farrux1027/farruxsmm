@@ -1,0 +1,6 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "sayt", "runtimeExecutable": "python3", "runtimeArgs": ["-m", "http.server", "5517", "--directory", "/Users/applebro/Desktop/vibecoding/mysite"], "port": 5517 }
+  ]
+}

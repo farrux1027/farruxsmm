@@ -1,0 +1,21 @@
+# Maxfiy sozlamalar (parol, kalit, token)
+.env
+.env.*
+!.env.example
+
+# macOS keraksiz fayllari
+.DS_Store
+._*
+
+# Claude'ning shaxsiy sozlamalari
+.claude/settings.local.json
+
+# Muharrir va tizim fayllari
+.vscode/
+.idea/
+*.swp
+*.log
+Thumbs.db
+
+# Netlify'ning lokal papkasi
+.netlify/
