@@ -46,7 +46,7 @@
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
 
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; scroll-padding-top: 88px; }
 
 body {
   background: var(--oat);
@@ -85,6 +85,14 @@ main > section,
   max-width: calc(var(--max) - 2 * var(--gutter));
   padding-inline: 0;
   margin-inline: var(--gutter);
+  /* Yopishqoq menyu: scroll qilganda yuqorida turadi, fon butun kenglikka */
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: var(--oat);
+  box-shadow: 0 0 0 100vmax var(--oat);
+  clip-path: inset(0 -100vmax);
+  transition: background-color .3s ease, box-shadow .3s ease;
 }
 @media (min-width: 1240px) {
   .top { margin-inline: auto; }
@@ -495,6 +503,25 @@ main > section,
 .project-list a:hover { padding-left: 18px; }
 .project-list a:hover .p-go { background: var(--saffron); border-color: var(--saffron); }
 
+/* ===== Savol-javob ===== */
+.faq { padding-top: 72px; padding-bottom: 8px; }
+.faq-list { border-top: 1px solid var(--ink); }
+.faq-list > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 8px 32px;
+  padding: 16px 4px;
+  border-bottom: 1px solid var(--line);
+}
+.faq-list dt {
+  font-family: var(--serif);
+  font-size: clamp(22px, 2.2vw, 28px);
+  font-weight: 500;
+  letter-spacing: -.015em;
+  line-height: 1.15;
+}
+.faq-list dd { color: var(--ink-soft); font-size: 16px; align-self: center; font-variant-numeric: lining-nums; }
+
 /* ===== Aloqa ===== */
 .contact { padding-top: 56px; padding-bottom: 52px; }
 .contact h2 {
@@ -601,7 +628,7 @@ main > section,
   .menu-btn span { display: block; height: 2px; width: 26px; background: var(--ink); margin-left: auto; transition: transform .2s ease; }
   .menu-btn[aria-expanded="true"] span:first-child { transform: translateY(4.5px) rotate(45deg); }
   .menu-btn[aria-expanded="true"] span:last-child { transform: translateY(-4.5px) rotate(-45deg); }
-  .top { position: relative; flex-wrap: wrap; }
+  .top { position: sticky; flex-wrap: wrap; }
   .brand { margin-right: auto; }
   .theme-switch { order: 1; margin-left: 0; margin-right: 6px; font-size: 12px; }
   .ts-opt { padding: 8px 11px; }
@@ -745,6 +772,11 @@ main > section,
   .motion h2 { font-size: 22px; }
   .motion p { font-size: 13px; }
   .projects { padding-top: 28px; }
+  .faq { padding-top: 28px; }
+  .faq-list > div { grid-template-columns: 1fr; gap: 4px; padding: 10px 0; }
+  .faq-list dt { font-size: 21px; }
+  .faq-list dd { font-size: 14px; }
+  html { scroll-padding-top: 72px; }
   .section-title { font-size: 34px; margin-bottom: 10px; }
   .project-list a { padding: 9px 0; }
   .p-name { font-size: 23px; }
